@@ -1,0 +1,11 @@
+Fonts in this folder are self-hosted so the page makes no network requests.
+
+Inter Tight
+  Copyright (c) The Inter Project Authors (https://github.com/rsms/inter)
+  Licensed under the SIL Open Font License, Version 1.1.
+  Source: https://fonts.google.com/specimen/Inter+Tight
+
+JetBrains Mono
+  Copyright (c) The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  Licensed under the SIL Open Font License, Version 1.1.
+  Source: https://fonts.google.com/specimen/JetBrains+Mono

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aghosh M V</title>
+<meta name="description" content="Six things for 2027.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Aghosh M V">
+<meta property="og:description" content="Six things for 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("assets/fonts/inter-tight-400700.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #0a0a0a;
+    --ink: #f1efea;
+    --ink-dim: #9c9c96;
+    --ink-faint: #7a7a74;
+    --rule: rgba(255, 255, 255, 0.11);
+    --rule-hot: rgba(255, 255, 255, 0.34);
+    --pad: clamp(20px, 5vw, 64px);
+    --num-col: 2.5rem;
+    --name: clamp(26px, min(8.4vw, 5.2vh), 48px);
+    --lead: clamp(30px, min(12vw, 7.4vh), 60px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .shell {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(22px, 4.4vh, 44px) var(--pad) clamp(22px, 4.4vh, 40px);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .handle {
+    font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(18px, 3.6vh, 40px);
+  }
+
+  .lead {
+    margin-bottom: clamp(22px, 3.4vh, 44px);
+  }
+
+  .lead-name {
+    display: inline-block;
+    font-size: var(--lead);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .lead-line {
+    display: block;
+    margin-top: clamp(7px, 1.1vh, 11px);
+    font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  .index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .row a {
+    display: grid;
+    grid-template-columns: var(--num-col) 1fr;
+    align-items: start;
+    padding: clamp(12px, 1.8vh, 18px) 0;
+    border-top: 1px solid var(--rule);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 180ms ease;
+  }
+
+  .index li:last-child > a { border-bottom: 1px solid var(--rule); }
+
+  .num {
+    font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.62em;
+    transition: color 180ms ease;
+  }
+
+  .name {
+    display: block;
+    font-size: var(--name);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.033em;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms ease;
+  }
+
+  .line {
+    display: block;
+    margin-top: clamp(5px, 0.9vh, 9px);
+    font-size: clamp(14px, 0.55vw + 11px, 16px);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--ink-dim);
+    max-width: 46ch;
+    text-wrap: balance;
+    transition: color 180ms ease;
+  }
+
+  .lead-name:hover { color: #ffffff; }
+  .lead-name:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  .row a:hover { border-top-color: var(--rule-hot); }
+  .row a:hover .num { color: var(--ink); }
+  .row a:hover .name { color: #ffffff; transform: translateX(3px); }
+  .row a:hover .line { color: #b9b9b3; }
+  .index li:last-child > a:hover { border-bottom-color: var(--rule-hot); }
+
+  .row a:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --name: clamp(30px, min(8.4vw, 6.4vh), 56px);
+      --lead: clamp(34px, min(12vw, 8.4vh), 74px);
+    }
+    .row a {
+      grid-template-columns: var(--num-col) minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
+    .body { display: contents; }
+    .name { grid-column: 2; }
+    .num { align-self: start; padding-top: calc(var(--name) * 0.17); }
+    .line { grid-column: 3; margin-top: 0; max-width: 30rem; }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    :root { --name: clamp(28px, min(6.4vw, 5.2vh), 44px); }
+  }
+
+  @media (max-height: 760px) {
+    .row a { padding: 10px 0; }
+    .lead { margin-bottom: clamp(16px, 2.4vh, 24px); }
+  }
+
+  @media (max-width: 420px) {
+    :root { --num-col: 2.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row a, .num, .name, .line { transition: none; }
+    .row a:hover .name { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header><span class="handle">@Aghosh-mv</span></header>
+
+    <div class="stage">
+      <!-- LEAD LINE: one string. Swap it here and nowhere else. -->
+      <div class="lead">
+        <a class="lead-name" href="https://vision-duckfloat.netlify.app" target="_blank" rel="noopener noreferrer">Vision Duckfloat</a>
+        <span class="lead-line">Four divisions. One product. 2027.</span>
+      </div>
+
+      <ol class="index">
+        <li class="row">
+          <a href="last-day/">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="body">
+              <span class="name">Last Day</span>
+              <span class="line">Type your resolution. It tells you the day you quit it.</span>
+            </span>
+          </a>
+        </li>
+        <li class="row">
+          <a href="commits/">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="body">
+              <span class="name">Last Commit</span>
+              <span class="line">Your handle in, your last commit of 2026 out.</span>
+            </span>
+          </a>
+        </li>
+        <li class="row">
+          <a href="bingo/">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="body">
+              <span class="name">2027 Bingo</span>
+              <span class="line">Predictions in, card out, back in December.</span>
+            </span>
+          </a>
+        </li>
+        <li class="row">
+          <a href="midnight/">
+            <span class="num" aria-hidden="true">04</span>
+            <span class="body">
+              <span class="name">Midnight</span>
+              <span class="line">Sixty seconds, first person, an empty corridor at&nbsp;23:59.</span>
+            </span>
+          </a>
+        </li>
+        <li class="row">
+          <a href="edit/">
+            <span class="num" aria-hidden="true">05</span>
+            <span class="body">
+              <span class="name">The year in an edit</span>
+              <span class="line">The 2026 edit, once it&#8217;s cut.</span>
+            </span>
+          </a>
+        </li>
+        <li class="row">
+          <a id="otto-link" href="#">
+            <span class="num" aria-hidden="true">06</span>
+            <span class="body">
+              <span class="name">Otto</span>
+              <span class="line">A digital employee for your desktop.</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       OTTO_URL — paste the release link between the quotes, keep the quotes.
+       Until it is set, entry 06 stays on this page and does nothing.
+       (The lead line near the top of the page is the only other string to swap.)
+       ============================================================ -->
+  <script>
+    var OTTO_URL = "https://github.com/Aghosh-mv/otto-releases/releases/download/v1.2.0/Otto-Perso-1.2.0.AppImage";
+    (function () {
+      var link = document.getElementById("otto-link");
+      if (!link) return;
+      if (OTTO_URL) {
+        link.href = OTTO_URL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+      }
+    })();
+  </script>
+</body>
+</html>
